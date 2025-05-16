@@ -1,5 +1,3 @@
-# Cross Domain Usage
-
 PsMapExec has the ability to impersonate users on one domain to access resources on a different domain.
 
 When accessing resources across domain and impersonating a user we need two parameters:
