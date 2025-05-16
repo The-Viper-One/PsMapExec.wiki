@@ -19,7 +19,7 @@ Alternatively Rubeus or Runas.exe can be used to create a new logon session for 
 
 Runas.exe is the most straightforward way of achieving this if you have a password for the user you wish to impersonate. Otherwise, Rubeus will need to be used if you need to use a Hash or a Kerberos ticket.
 
-### Create Logon session
+## Create Logon session
 
 ```powershell
 # Runas.exe
