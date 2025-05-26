@@ -1,4 +1,4 @@
-# Target Acquisition
+# Introdcution
 
 Target acquisition through PsMapExec is utilized through ADSI Searcher. As long as you are operating from a domain joined system as a domain user account, no issues should be encountered when acquiring targets.
 
