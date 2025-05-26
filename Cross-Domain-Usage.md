@@ -1,39 +1,60 @@
-PsMapExec has the ability to impersonate users on one domain to access resources on a different domain.
 
-When accessing resources across domain and impersonating a user we need two parameters:
+# Introduction
 
-* Domain  : The target domain where we intended to access resources
-* Username: This must be specified in UPN (User Principal Name) format — e.g., user@parent.local
+PsMapExec allows for user impersonation across trusted Active Directory domains, enabling access to resources in a different domain than the one the user's account resides in.
+
+## Key Parameters
+
+To impersonate a user from one domain and access resources in another, two key parameters must be specified:
+
+- **`-Domain`**: The domain you intend to access resources in.
+- **`-Username`**: The user account to impersonate, provided in **UPN (User Principal Name)** format — e.g., `user@parent.local`.
+
+### Example
 
 ```powershell
-PsMapExec [Method] -Targets All -Domain child.security.local -username "Moe@Security.local" -Password "Password123" -Command "whoami"
+PsMapExec [Method] -Targets All -Domain dev.security.local -Username "Moe@Security.local" -Password "Password123" -Command "whoami"
 ```
 
-In the command example shown above we are getting all computers in the domain child.security.local and impersonating the user Moe whose account resides in the security.local domain.
 
-As security.local is a parent to the child domain child.security.local there is a trust between them and the user moe can access resources in the child domain.
+In this example:
 
-## Current User Context
+- We're targeting a Domain Controller in `dev.security.local`.
+- The user **Moe@Security.local** (from the parent domain) is being impersonated.
+- Since `security.local` is the **parent domain** of `dev.security.local`, an **implicit trust** exists, allowing `Moe` to authenticate and access resources in the child domain.
 
-Alternatively Rubeus or Runas.exe can be used to create a new logon session for a user in an alternative domain. Simply create a new logon session and run PsMapExec within the new session and omit using any credential material.
+### Example Output
+```
+PS > PsMapExec WMI -Targets DEVDC01 -Domain dev.security.local -Username Moe@security.local -Password Password123 -Command whoami
 
-Runas.exe is the most straightforward way of achieving this if you have a password for the user you wish to impersonate. Otherwise, Rubeus will need to be used if you need to use a Hash or a Kerberos ticket.
+WMI   10.10.10.150    DEVDC01.dev.security.local   Windows Server 2022 Standard   [+] SUCCESS
+security\moe
+```
 
-## Create Logon session
+## Using a Separate Logon Session
 
-```powershell
-# Runas.exe
-Runas.exe /user:[Domain]\[User] Powershell.exe
-​
-# Rubeus
+Instead of supplying credentials directly, you can create a **new logon session** under the context of a user from another domain. This is useful for OPSEC or when reusing credential material (e.g., hashes or tickets).
+
+### Tools
+
+- **Runas.exe**: Best when you have the **password**.
+- **Rubeus**: Preferred when you need to use a **hash** or **Kerberos ticket**.
+
+### Create a Logon Session
+
+```
+# Using Runas.exe with a password
+Runas.exe /user:domain\user powershell.exe
+
+# Using Rubeus to start a netonly session
 Rubeus.exe createnetonly /program:c:\windows\system32\cmd.exe /show
-​
-# AskTGT and inject in new session
-Rubeus.exe asktgt /user:[User] /domain:[Domain] /hash:[Hash] /ptt
+
+# Using Rubeus to request and inject a TGT
+Rubeus.exe asktgt /user:User /domain:Domain /hash:Hash /ptt
 ```
 
-Then load PsMapExec into the new logon session and run with without specifying any user credentials.
+Once the new session is active, execute PsMapExec **without supplying any credential parameters**, as it will use the current session's context.
 
 ```powershell
-PsMapExec [Method] -Targets All -Domain [Domain] -Command "whoami" 
+PsMapExec [Method] -Targets All -Domain [Domain] -Command "whoami"
 ```
