@@ -502,12 +502,9 @@ PsMapExec SessionHunter -Targets [Targets] -Command "whoami"
 PsMapExec SessionHunter -Targets [Targets] -Module [Module]
 ```
 
-
-
 &nbsp;
 
 &nbsp;
-
 
 # Spray
 
@@ -609,3 +606,30 @@ PS > PsMapExec spray -domain security.local -SprayPassword Password123
 
 [*] Output written to C:\Users\moe\PME\Spraying
 ```
+
+# VNC
+
+This method simply performs a "no auth" check on any identified VNC servers.
+
+
+**Primary Purpose:** Checks for "no auth" on VNC servers
+
+
+## Usage
+
+```powershell
+# Check for VNC no auth on all systems in the domain
+PsMapExec VNC -Target all -Domain Security.local
+```
+
+### Example Output
+```
+PS > PsMapExec vnc -Targets ALL -Domain security.local
+
+VNC   10.10.10.27     MSSQL01.security.local       Windows Server 2022 Standard   [+] AUTH NOT REQUIRED
+VNC   10.10.10.32     MSSQL02.security.local       Windows Server 2022 Standard   [-] AUTH REQUIRED
+```
+
+&nbsp;
+
+&nbsp;
