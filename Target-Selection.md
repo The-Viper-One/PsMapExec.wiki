@@ -1,10 +1,10 @@
-# Introdcution
+# Introduction
 
-Target acquisition through PsMapExec is utilized through ADSI Searcher. As long as you are operating from a domain joined system as a domain user account, no issues should be encountered when acquiring targets.
+Target acquisition in PsMapExec is handled through the ADSI Searcher mechanism. As long as the tool is executed from a domain-joined machine under a valid domain user context, it should reliably enumerate targets from Active Directory.
 
-By default only enabled Active Directory computer accounts are populated into the target list.
+By default, only *enabled* computer objects in Active Directory are included in the target list.
 
-IP Address targeting and CIDR ranges are supported but are less preferred than using ADSI methods.
+Although IP addressing and CIDR notation are supported for defining targets, ADSI-based enumeration is preferred for consistency and better integration with domain context.
 
 ### Syntax
 
@@ -12,33 +12,33 @@ IP Address targeting and CIDR ranges are supported but are less preferred than u
 PsMapExec [Method] -Targets [Targets] -Domain [Domain]
 ```
 
-The following parameters are supported for `-Targets`
+The `-Targets` parameter supports several input types, as demonstrated below:
 
 ```powershell
-# Grabs all workstations and Servers and Domain Controllers from the domain
+# Enumerates all workstations, servers, and domain controllers from the domain
 PsMapExec SMB -Targets All -Domain Security.local
 
-# Grabs all servers from the domain
+# Enumerates only servers from the domain
 PsMapExec SMB -Targets Servers -Domain Security.local
 
-# Grabs only Domain Controllers from the domain
+# Enumerates only domain controllers from the domain
 PsMapExec SMB -Targets DCs -Domain Security.local
 
-# Grabs only workstations from the domain
+# Enumerates only workstations from the domain
 PsMapExec SMB -Targets Workstations -Domain Security.local
 
-# Set the target values to a defined computer name
+# Specifies a particular computer by FQDN
 PsMapExec SMB -Targets DC01.Security.local -Domain Security.local
 
-# Wildcard selection
+# Uses a wildcard pattern to match hostnames
 PsMapExec SMB -Targets SRV0* -Domain Security.local
 
-# Gather targets from file 
+# Loads a list of targets from a file
 PsMapExec SMB -Targets C:\Targets.txt -Domain Security.local
 
-# Single IP Address
+# Specifies a single IP address as a target
 PsMapExec SMB -Targets 192.168.56.11 -Domain Security.local
 
-# CIDR Range
+# Specifies a range of IPs using CIDR notation
 PsMapExec SMB -Targets 192.168.56.0/24 -Domain Security.local
 ```
