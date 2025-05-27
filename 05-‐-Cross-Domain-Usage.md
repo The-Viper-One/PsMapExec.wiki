@@ -31,16 +31,16 @@ WMI   10.10.10.150    DEVDC01.dev.security.local   Windows Server 2022 Standard 
 security\moe
 ```
 
-### Using a Separate Logon Session
+## Using a Separate Logon Session
 
 Instead of supplying credentials directly, you can create a **new logon session** under the context of a user from another domain. This is useful for OPSEC or when reusing credential material (e.g., hashes or tickets).
 
-#### Tools
+### Tools
 
 - **Runas.exe**: Best when you have the **password**.
 - **Rubeus**: Preferred when you need to use a **hash** or **Kerberos ticket**.
 
-#### Create a Logon Session
+### Create a Logon Session
 
 ```
 # Using Runas.exe with a password
