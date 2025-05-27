@@ -10,33 +10,89 @@ Or in a similar fashion, like this with PsMapExec
 pme smb -t 10.10.10.100 -u user -p pass -d security.local -m sam
 ```
 Many of the modules in PsMapExec will produce a fair bit of output. By default module output is surpressed in the console and results are stored locally on disk and parsed within the console to only produce interesting information. If you wish to see the full output for each system you will need to append `-ShowOutput` to your commands.
+---
 
-##
-***
- 🔗 Table of Contents
+<h3>⚔️ All Modules</h3>
+<ul>
+  <li><a href="#amnesiac">Amnesiac</a></li>
+  <li><a href="#console-history">Console History</a></li>
+  <li><a href="#ekeys">ekeys</a></li>
+  <li><a href="#files">Files</a></li>
+  <li><a href="#filezilla">Filezilla</a></li>
+  <li><a href="#kerbdump">Kerbdump</a></li>
+  <li><a href="#logonpasswords">LogonPasswords</a></li>
+  <li><a href="#lsa">LSA</a></li>
+  <li><a href="#mdf">MDF</a></li>
+  <li><a href="#notepad">Notepad</a></li>
+  <li><a href="#ntds">NTDS</a></li>
+  <li><a href="#ntlm">NTLM</a></li>
+  <li><a href="#sam">SAM</a></li>
+  <li><a href="#sccm">SCCM</a></li>
+  <li><a href="#sessionexec">SessionExec</a></li>
+  <li><a href="#sessionrelay">SessionRelay</a></li>
+  <li><a href="#ssh">SSH</a></li>
+  <li><a href="#tgtdeleg">TGTdeleg</a></li>
+  <li><a href="#vnc">VNC</a></li>
+  <li><a href="#wi-fi">Wi-FI</a></li>
+  <li><a href="#winscp">WinSCP</a></li>
+</ul>
 
-- [Amnesiac](#amnesiac)  
-- [Console History](#console-history)  
-- [ekeys](#ekeys)  
-- [Files](#files)  
-- [Filezilla](#filezilla)  
-- [Kerbdump](#kerbdump)  
-- [LogonPasswords](#logonpasswords)  
-- [LSA](#lsa)  
-- [MDF](#mdf)  
-- [Notepad](#notepad)  
-- [NTDS](#ntds)  
-- [NTLM](#ntlm)  
-- [SAM](#sam)  
-- [SCCM](#sccm)  
-- [SessionExec](#sessionexec)  
-- [SessionRelay](#sessionrelay)  
-- [SSH](#ssh)  
-- [TGTdeleg](#tgtdeleg)  
-- [VNC](#vnc)  
-- [Wi-FI](#wi-fi)  
-- [WinSCP](#winscp)
-- [LDAP / LDAPS](#ldap--ldaps)  
+<h3>🔑 Dump Creds</h3>
+<ul>
+  <li><a href="#ekeys">ekeys</a></li>
+  <li><a href="#kerbdump">Kerbdump</a></li>
+  <li><a href="#logonpasswords">LogonPasswords</a></li>
+  <li><a href="#lsa">LSA</a></li>
+  <li><a href="#ntds">NTDS</a></li>
+  <li><a href="#sam">SAM</a></li>
+  <li><a href="#sccm">SCCM</a></li>
+</ul>
+
+<h3>🏴‍☠️ Pillaging</h3>
+<ul>
+  <li><a href="#console-history">Console History</a></li>
+  <li><a href="#files">Files</a></li>
+  <li><a href="#filezilla">FileZilla</a></li>
+  <li><a href="#mdf">MDF</a></li>
+  <li><a href="#notepad">Notepad</a></li>
+  <li><a href="#ssh">SSH</a></li>
+  <li><a href="#vnc">VNC</a></li>
+  <li><a href="#wi-fi">Wi-fi</a></li>
+  <li><a href="#winscp">WinSCP</a></li>
+</ul>
+
+<h3>👥 Logon Session Abuse</h3>
+<ul>
+  <li><a href="#ntlm">NTLM</a></li>
+  <li><a href="#sessionexec">SessionExec</a></li>
+  <li><a href="#sessionrelay">SessionRelay</a></li>
+  <li><a href="#tgtdeleg">TGTDeleg</a></li>
+</ul>
+
+<h3>📜 LDAP Modules</h3>
+<ul>
+  <li><a href="#ldap--ldaps">LDAP / LDAPS</a></li>
+  <li><a href="#maq">MAQ</a></li>
+  <li><a href="#addcomputer">AddComputer</a></li>
+  <li><a href="#addspn">AddSPN</a></li>
+  <li><a href="#removespn">RemoveSPN</a></li>
+  <li><a href="#addtogroup">AddToGroup</a></li>
+  <li><a href="#removefromgroup">RemoveFromGroup</a></li>
+  <li><a href="#toggleaccount">ToggleAccount</a></li>
+  <li><a href="#resetpassword">ResetPassword</a></li>
+  <li><a href="#removecomputer">RemoveComputer</a></li>
+  <li><a href="#elevate">Elevate</a></li>
+  <li><a href="#addrbcd">AddRBCD</a></li>
+  <li><a href="#removerbcd">RemoveRBCD</a></li>
+  <li><a href="#timeroast">TimeRoast</a></li>
+</ul>
+
+
+<h3>❓ Other</h3>
+<ul>
+  <li><a href="#amnesiac">Amnesiac</a></li>
+</ul>
+
 
 
 <a name="amnesiac"></a>
