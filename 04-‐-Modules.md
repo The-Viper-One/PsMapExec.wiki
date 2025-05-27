@@ -37,7 +37,7 @@ Many of the modules in PsMapExec will produce a fair bit of output. By default m
   <li><a href="#winscp">WinSCP</a></li>
 </ul>
 
-<h3>🔑 Dump Creds</h3>
+<h2>🔑 Dump Creds</h2>
 <ul>
   <li><a href="#ekeys">ekeys</a></li>
   <li><a href="#kerbdump">Kerbdump</a></li>
@@ -48,7 +48,7 @@ Many of the modules in PsMapExec will produce a fair bit of output. By default m
   <li><a href="#sccm">SCCM</a></li>
 </ul>
 
-<h3>🏴‍☠️ Pillaging</h3>
+<h2>🏴‍☠️ Pillaging</h2>
 <ul>
   <li><a href="#console-history">Console History</a></li>
   <li><a href="#files">Files</a></li>
@@ -61,7 +61,7 @@ Many of the modules in PsMapExec will produce a fair bit of output. By default m
   <li><a href="#winscp">WinSCP</a></li>
 </ul>
 
-<h3>👥 Logon Session Abuse</h3>
+<h2>👥 Logon Session Abuse</h2>
 <ul>
   <li><a href="#ntlm">NTLM</a></li>
   <li><a href="#sessionexec">SessionExec</a></li>
@@ -69,7 +69,7 @@ Many of the modules in PsMapExec will produce a fair bit of output. By default m
   <li><a href="#tgtdeleg">TGTDeleg</a></li>
 </ul>
 
-<h3>📜 LDAP Modules</h3>
+<h2>📜 LDAP Modules</h2>
 <ul>
   <li><a href="#ldap--ldaps">LDAP / LDAPS</a></li>
   <li><a href="#maq">MAQ</a></li>
@@ -88,7 +88,7 @@ Many of the modules in PsMapExec will produce a fair bit of output. By default m
 </ul>
 
 
-<h3>❓ Other</h3>
+<h2>❓ Other</h2>
 <ul>
   <li><a href="#amnesiac">Amnesiac</a></li>
 </ul>
