@@ -15,7 +15,7 @@ Many of the modules in PsMapExec will produce a fair bit of output. By default m
 ***
  🔗 Table of Contents
 
-- [Amnesiac](#>-amnesiac)  
+- [Amnesiac](#amnesiac)  
 - [Console History](#console-history)  
 - [ekeys](#ekeys)  
 - [Files](#files)  
@@ -39,7 +39,7 @@ Many of the modules in PsMapExec will produce a fair bit of output. By default m
 - [LDAP / LDAPS](#ldap--ldaps)  
 
 
-
+<a name="amnesiac"></a>
 ## > Amnesiac
 
 ### Description
