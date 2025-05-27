@@ -1,4 +1,4 @@
-# Introduction
+## Overview
 
 PsMapExec supports impersonation through a variety of credential types, enabling flexible and targeted operations. When executing a command, PsMapExec first checks for supplied credentials. If credentials are present, it attempts to obtain a Kerberos Ticket Granting Ticket (TGT), typically using **Rubeus** and executes actions against the specified targets under that user's context. If no credentials are provided, it defaults to using the current user session.
 
