@@ -10,7 +10,7 @@ To impersonate a user from one domain and access resources in another, two key p
 - **`-Domain`**: The domain you intend to access resources in.
 - **`-Username`**: The user account to impersonate, provided in **UPN (User Principal Name)** format — e.g., `user@parent.local`.
 
-### Example
+> Command Example
 
 ```powershell
 PsMapExec [Method] -Targets All -Domain dev.security.local -Username "Moe@Security.local" -Password "Password123" -Command "whoami"
@@ -23,7 +23,7 @@ In this example:
 - The user **Moe@Security.local** (from the parent domain) is being impersonated.
 - Since `security.local` is the **parent domain** of `dev.security.local`, an **implicit trust** exists, allowing `Moe` to authenticate and access resources in the child domain.
 
-### Example Output
+> Example Output
 ```
 PS > PsMapExec WMI -Targets DEVDC01 -Domain dev.security.local -Username Moe@security.local -Password Password123 -Command whoami
 
