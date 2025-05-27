@@ -3,7 +3,7 @@
 
 PsMapExec allows for user impersonation across trusted Active Directory domains, enabling access to resources in a different domain than the one the user's account resides in.
 
-## Key Parameters
+## Domain Targeting
 
 To impersonate a user from one domain and access resources in another, two key parameters must be specified:
 
