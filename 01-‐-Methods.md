@@ -566,7 +566,7 @@ Displays only successful authentication attempts. This is recommended in large d
 PsMapExec Spray -SprayPassword [Password] -SuccessOnly
 ```
 
-#### Example Output
+> Example Output
 
 ```
 PS > PsMapExec spray -domain security.local -SprayPassword Password123
