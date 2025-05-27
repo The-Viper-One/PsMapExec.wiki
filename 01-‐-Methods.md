@@ -2,9 +2,7 @@
 
 In the context of PsMapExec, methods refer to the various built-in functions that enable interaction with systems over specific protocols. Each method defines how PsMapExec performs a task — for instance, the SMB and WMI methods facilitate access checks and remote code execution using their respective protocols. The Spray method tells PsMapExec to conduct a credential spraying operation with the supplied arguments, while the LDAP method directs it to connect to a target LDAP server. PsMapExec supports a range of methods, each tailored for different types of operations. Refer to the table of contents below for details on how to use each one effectively.
 
-## Contents
-
-### 🔗 Table of Contents
+## 🔗 Table of Contents
 
 - [Command Execution](#command-execution)  
 - [DCSync](#dcsync)  
