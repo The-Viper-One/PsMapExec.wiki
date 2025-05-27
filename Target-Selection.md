@@ -1,4 +1,4 @@
-# Introduction
+## Overview
 
 Target acquisition in PsMapExec is handled through the ADSI Searcher mechanism. As long as the tool is executed from a domain-joined machine under a valid domain user context, it should reliably enumerate targets from Active Directory.
 
