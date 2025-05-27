@@ -1,5 +1,3 @@
-# PsMapExec & BloodHound (Legacy) Integration
-
 ## Overview
 
 PsMapExec streamlines the generation of custom cipher queries tailored for seamless integration into the BloodHound GUI. These queries are automatically compiled into a single file located at:
