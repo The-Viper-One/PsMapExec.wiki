@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 Target acquisition in PsMapExec is handled through the ADSI Searcher mechanism. As long as the tool is executed from a domain-joined machine under a valid domain user context, it should reliably enumerate targets from Active Directory.
 
@@ -6,7 +6,7 @@ By default, only *enabled* computer objects in Active Directory are included in 
 
 Although IP addressing and CIDR notation are supported for defining targets, ADSI-based enumeration is preferred for consistency and better integration with domain context.
 
-### Syntax
+## Syntax
 
 ```
 PsMapExec [Method] -Targets [Targets] -Domain [Domain]
