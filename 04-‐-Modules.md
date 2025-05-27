@@ -10,7 +10,7 @@ Or in a similar fashion, like this with PsMapExec
 pme smb -t 10.10.10.100 -u user -p pass -d security.local -m sam
 ```
 Many of the modules in PsMapExec will produce a fair bit of output. By default module output is surpressed in the console and results are stored locally on disk and parsed within the console to only produce interesting information. If you wish to see the full output for each system you will need to append `-ShowOutput` to your commands.
----
+
 
 <h3>⚔️ All Modules</h3>
 <ul>
