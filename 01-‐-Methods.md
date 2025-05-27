@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 In the context of PsMapExec, methods refer to the various built-in functions that enable interaction with systems over specific protocols. Each method defines how PsMapExec performs a task — for instance, the SMB and WMI methods facilitate access checks and remote code execution using their respective protocols. The Spray method tells PsMapExec to conduct a credential spraying operation with the supplied arguments, while the LDAP method directs it to connect to a target LDAP server. PsMapExec supports a range of methods, each tailored for different types of operations. Refer to the table of contents below for details on how to use each one effectively.
 
@@ -19,7 +19,7 @@ In the context of PsMapExec, methods refer to the various built-in functions tha
 
 &nbsp;
 
-# Command Execution Methods
+## Command Execution Methods
 
 The following methods support command execution and running modules on target systems:
 
@@ -90,13 +90,13 @@ Administrator:500:aad3b435b51404eeaad3b435b51404ee:58a478135a93ac3bf058a5ea0e8fd
 
 &nbsp;
 
-# DCSync
+## DCSync
 
 Performs DCSync against specified Domain Controller(s). Output is stored in `$pwd\PME\DCSync\DCSync_Full_Dump` unless a specific user is targeted in which case data is stored in `$pwd\PME\DCSync\DCSync_User_Dump`
 
 **Primary Purpose:** Remote DCSyncing and domain password analysis.
 
-## Usage
+### Usage
 
 ```powershell
 # Target a specific DC
@@ -105,8 +105,8 @@ PsMapExec dcsync -Targets DC01.security.local -ShowOutput
 # Target all DCs (Syncs all accounts, on all DCs)(Should probably disallow this)
 PsMapExec dcsync -Targets DCs -ShowOutput
 ```
-
-### Example Output 
+&nbsp;
+> Example Output 
 ```
 PS > PsMapExec dcsync -Targets DC01.security.local -ShowOutput
 
@@ -131,7 +131,8 @@ It is also possible to only sync a single user. It is highly recommended to ensu
 ```powershell
 PsMapExec dcsync -Targets DC01.security.local -option "dcsync:security\krbtgt" -ShowOutput
 ```
-### Example Output (Single User)
+&nbsp;
+> Example Output (Single User)
 ```
 PS > PsMapExec dcsync -Targets DC01.security.local -option "dcsync:security\krbtgt" -ShowOutput
 
@@ -162,7 +163,7 @@ Credentials:
 
 &nbsp;
 
-# GenRelayList / SMB Signing
+## GenRelayList / SMB Signing
 
 PsMapExec supports SMB signing checks to determine which specified targets have signing enabled.
 
@@ -170,7 +171,7 @@ Output for systems which do not require SMB signing will be stored in `$pwd\PME\
 
 **Primary Purpose:** Identification of systems for SMB signing status.
 
-## Usage
+### Usage
 
 ```powershell
 PsMapExec GenRelayList -Targets All
@@ -179,7 +180,7 @@ PsMapExec GenRelayList -Targets All
 By default, the results are parsed and a list of hostnames are written to disk in the PME folder for all hosts which do not require signing.
 
 
-### Example Output
+> Example Output
 ```
 PS > PsMapExec GenRelayList -Targets All -Domain Security.local
 
@@ -199,7 +200,7 @@ Elapsed Time     : 00:00:01.2651776
 
 &nbsp;
 
-# Inject
+## Inject
 
 A simple method, Inject is used to inject a kerberos ticket in memory. There are two primary reasons for performing this method:
 
@@ -210,9 +211,9 @@ A simple method, Inject is used to inject a kerberos ticket in memory. There are
 
 **Primary Purpose:** Changing current user context with various credential material (Rubeus ptt)
 
-## Usage
+### Usage
 
-### Ticket
+#### Ticket
 
 A base64 encoded Kerberos ticket can be supplied to the `-Ticket` parameter either directly into the console or can be loaded from file.
 
@@ -222,7 +223,7 @@ PsMapExec Inject -Ticket "doIhsj..."
 PsMapExec Inject -Ticket "C:\ticket.txt"
 ```
 
-### Username and Hash
+#### Username and Hash
 
 A username and hash combination can also be provided for authentication. The following hashes are currently accepted:
 
@@ -235,7 +236,7 @@ A username and hash combination can also be provided for authentication. The fol
 PsMapExec Inject -Username [User] -Hash [Hash] -Domain [Domain]
 ```
 
-### Username and Password
+#### Username and Password
 
 Traditional username and password combination is also supported.
 
@@ -244,7 +245,7 @@ Traditional username and password combination is also supported.
 PsMapExec Inject -Username [User] -Password [Password] -Domain [Domain]
 ```
 
-### Example Output
+> Example Output
 ```
 PS > klist
 
@@ -288,7 +289,7 @@ Current LogonId is 0:0xb7ed6
 
 &nbsp;
 
-# IPMI
+## IPMI
 
 This method will attempt to dump hashes for vulnerable IPMI servers. By default, a built in user list is used unless otherwise specified in which case a user list can be queried from the domain or a single username can be tried against the IPMI server.
 
@@ -296,8 +297,7 @@ Successful hash output is written to `$PWD\PME\IPMI`
 
 **Primary Purpose:** IPMI hash dumping.
 
-## Usage
-
+### Usage
 
 Standard targeting using the built in user list
 
@@ -321,7 +321,7 @@ PsMapExec IPMI -Targets All -Option IPMI:admin
 
 &nbsp;
 
-# Kerberoast
+## Kerberoast
 
 This method will connect targeted domain and perform kerberoasting on eligible accounts. This method also supprots targeted, single user roasting where required. Depending on the encryption type retrieved, PsMapExec will store collected hashes in two seperate files in a hashcat format ready for password cracking.
 
@@ -344,7 +344,7 @@ Obtain all Kerberoastable users from target domain
 ```powershell
 PsMapExec kerberoast -Domain dev.security.local -ShowOutput
 ```
-### Example Output 
+> Example Output 
 ```
 PS > PsMapExec kerberoast -Domain dev.security.local -ShowOutput
 
@@ -374,7 +374,7 @@ Single user specification
 ```powershell
 PsMapExec Kerberoast -Option "Kerberoast:USER" -ShowOutput
 ```
-### Example Output
+> Example Output
 ```
 PS > PsMapExec kerberoast -Domain dev.security.local -Option "Kerberoast:dev_user_1" -ShowOutput
 
@@ -394,16 +394,13 @@ DFE935E11F3A26D5C8A49766D135965B40DEE6525D8E6186058B70505096A94C05581218B739ACF0
 
 &nbsp;
 
-# LDAP / LDAPS
-
-
-### **Description**
+## LDAP / LDAPS
 
 This method is used for performing authentication to LDAP servers. Refer to the Modules page for in depth usage on what can be executed on LDAP servers.
 
 **Primary Purpose:** Authentication and LDAP based abuse vectors.
 
-## Usage
+### Usage
 
 **Note:** Use "LDAP" for the mthod name when uncencrypted LDAP connections to port 389 are required. Otherwise it is recommended to use "LDAPS" to connect to port 636 for encrypted communications.
 
@@ -431,18 +428,15 @@ PsMapExec LDAPS -Targets DCs -Ticket doIF+DCCBfSgAwIBBaEDA...
 
 &nbsp;
 
-# MSSQL
-
-
-### **Description**
+## MSSQL
 
 The MSSQL method will identify MSSQL servers within the targeted domain and attempt to authenticate to each instance, either as the current user context or with provided local authentication credentials. Command execution is supported.
 
 **Primary Purpose:** Command execution and access checking on MSSQL servers.
 
-## Usage
+### Usage
 
-### Authentication Types
+#### Authentication Types
 
 The MSSQL module supports the following authentication types
 
@@ -454,7 +448,7 @@ PsMapExec MSSQL -Targets All
 PsMapExec MSSQL -Targets All -Username SA -Password Password123 -LocalAuth
 ```
 
-### Status messages
+#### Status messages
 
 Status messages are returned to the console to indicate what level of access we may have to a specified instance.
 
@@ -464,7 +458,7 @@ Status messages are returned to the console to indicate what level of access we 
 [+] SYSADMIN            # You are a sysadmin on the instance, try executing commands
 ```
 
-### Command Execution
+#### Command Execution
 
 If you have sysadmin rights you can supply the `-Command` parameter to PsMapExec. ***xp\_cmdshell*** needs to be enabled to perform command execution, if it is not, PsMapExec will attempt to enable it and, after doing so will revert xp\_cmdshell to its original state.
 
@@ -477,17 +471,16 @@ PsMapExec MSSQL -Targets All -Command "whoami"
 
 &nbsp;
 
-# Session Hunter
+## Session Hunter
 
 PsMapExec supports Leo4j's [Invoke-SessionHunter](https://github.com/Leo4j/Invoke-SessionHunter). The SessionHunter method identifies systems with privileged or administrative user sessions, checks whether the current or provided user credentials have administrative access, and, if so, continues with command execution.
 
 This is an ideal method through which to filter target acquisition to isolate only the most pertinent targets.
 
-
 **Primary Purpose:** Command execution on systems that are likely to contain sensitive account credentials
 
 
-## Usage
+### Usage
 
 ```powershell
 # Without command execution (Check Access)
@@ -504,14 +497,14 @@ PsMapExec SessionHunter -Targets [Targets] -Module [Module]
 
 &nbsp;
 
-# Spray
+## Spray
 
 The spray method offers various credential spraying techniques. PsMapExec is designed to respect the domain's default account lockout threshold, helping to prevent user lockouts. However, it does **not** account for fine-grained password policies (FGPPs). It’s recommended to verify whether FGPPs are in use within the environment, as they could lead to unintended account lockouts during spraying.
 
 **Primary Purpose:** Account validation through credential spraying
 
 
-## Usage
+### Usage
 
 ### Targets
 When using the Spray method, the `-Targets` parameter is used to specify which accounts to perform password spraying on. if `-Targets` is not specified all enabled user accounts for the targeted or current domain will be sprayed against. 
@@ -526,7 +519,7 @@ PsMapExec Spray -Domain Security.local -Targets "AdminCount=1"   # Sprays target
 PsMapExec Spray -Domain Security.local -Targets "Group Name"     # Sprays members of group
 ```
 
-### Hash
+#### Hash
 Hash authentication supports NT, LM:NT and AES256 hashes
 
 ```powershell
@@ -535,13 +528,13 @@ PsMapExec Spray -SprayHash [AES256]
 PsMapExec Spray -SprayHash [LM:NT]
 ```
 
-### Password
+#### Password
 
 ```powershell
 PsMapExec Spray -SprayPassword [Password]
 ```
 
-### AccountAsPassword
+#### AccountAsPassword
 
 Sets the password to the username value.
 
@@ -549,7 +542,7 @@ Sets the password to the username value.
 PsMapExec Spray -AccountAsPassword
 ```
 
-### EmptyPassword
+#### EmptyPassword
 
 Authentication attempts are performed with empty password values.
 
@@ -557,7 +550,7 @@ Authentication attempts are performed with empty password values.
 PsMapExec Spray -EmptyPassword
 ```
 
-### Pre2k
+#### Pre2k
 
 Sprays for Pre2k computer accounts.
 
@@ -565,7 +558,7 @@ Sprays for Pre2k computer accounts.
 PsMapExec Spray -Pre2k
 ```
 
-### SuccessOnly
+#### SuccessOnly
 
 Displays only successful authentication attempts. This is recommended in large domains as a large number of console writes hinders the speed PowerShell significantly.
 
@@ -573,7 +566,7 @@ Displays only successful authentication attempts. This is recommended in large d
 PsMapExec Spray -SprayPassword [Password] -SuccessOnly
 ```
 
-### Example Output
+#### Example Output
 
 ```
 PS > PsMapExec spray -domain security.local -SprayPassword Password123
@@ -605,22 +598,21 @@ PS > PsMapExec spray -domain security.local -SprayPassword Password123
 [*] Output written to C:\Users\moe\PME\Spraying
 ```
 
-# VNC
+## VNC
 
 This method simply performs a "no auth" check on any identified VNC servers.
-
 
 **Primary Purpose:** Checks for "no auth" on VNC servers
 
 
-## Usage
+### Usage
 
 ```powershell
 # Check for VNC no auth on all systems in the domain
 PsMapExec VNC -Target all -Domain Security.local
 ```
 
-### Example Output
+> Example Output
 ```
 PS > PsMapExec vnc -Targets ALL -Domain security.local
 
