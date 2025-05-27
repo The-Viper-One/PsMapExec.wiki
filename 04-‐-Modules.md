@@ -1322,7 +1322,7 @@ Administrator::SECURITY:089FF062A0ED001D:B6CEC6BD38A070CC23C2B3027F6A197A:010100
 
 Connects to the remote system and looks for SSH keys and known hosts within each user folder within `.ssh` Collected information is automatically parsed and organized where it will be stored in `$PWD\PME\SSH\`
 
-#### Supported Methods
+### Supported Methods
 
 * SMB
 * SessionHunter
