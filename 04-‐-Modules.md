@@ -78,7 +78,8 @@ PsMapExec [Method] -targets All -Module Amnesiac
 
 &nbsp;
 
-## > ConsoleHistory
+<a name="console-history"></a>
+## > Console History
 
 ### Description
 
@@ -133,6 +134,7 @@ ssh arbiter@10.10.10.100
 
 &nbsp;
 
+<a name="ekeys"></a>
 ## > eKeys
 
 Executes Mimikatz's `sekurlsa::ekeys` on each target system to retrieve Kerberos encryption keys.
@@ -249,6 +251,7 @@ rc4_hmac_nt : 6e0028f4965e20e922fde677e40f9831
 
 &nbsp;
 
+<a name="files"></a>
 ## > Files
 
 ### Description
@@ -313,6 +316,7 @@ WMI   10.10.10.17     MSSQL01.security.local   Windows Server 2022 Standard   [+
 
 &nbsp;
 
+<a name="filezilla"></a>
 ## > FileZilla
 
 ### Description
@@ -377,7 +381,7 @@ WinRM   10.10.10.111    DC02.security.local           Windows Server 2019 Standa
 
 &nbsp;
 
-
+<a name="kerbdump"></a>
 ## > KerbDump
 
 Dumps Kerberos tickets on the remote system. The code is based on PowerShell Kerberos by Michael Zhmaylo (MzHmO): [https://github.com/MzHmO/PowershellKerberos](https://github.com/MzHmO/PowershellKerberos)
@@ -517,6 +521,7 @@ Impersonate   : PsMapExec -Targets all -Method smb -Ticket $JHhdIEATgZrNeBqF
 
 &nbsp;
 
+<a name="logonpasswords"></a>
 ## > LogonPasswords
 
 Executes Mimikatz's `sekurlsa::logonpasswords` on the target system.
@@ -649,6 +654,7 @@ SECURITY\arbiter:58a478135a93ac3bf058a5ea0e8fdb71
 
 &nbsp;
 
+<a name="lsa"></a>
 ## > LSA
 
 Executes Mimikatz's `lsadump::secrets` on the target system.
@@ -728,6 +734,7 @@ old/Hex : eb dc cc 16 6c 51 90 4d 94 74 3b 1e 89 df e1 ad 88 20 f9 c5 83 34 d4 b
 
 &nbsp;
 
+<a name="mdf"></a>
 ## > MDF
 
 This module creates a Volume Shadow Copy of the running MSSQL database, allowing the master.mdf file to be safely copied even while in use. It then extracts the login password hashes found within the master database ready to be cracked with hashcat.
@@ -774,6 +781,7 @@ Value : 0x02003D821CF3B3D1DE294A3CFED043AD755B33D3258A39A706B3AA282F72A81D50
 
 &nbsp;
 
+<a name="notepad"></a>
 ## > Notepad
 
 This module searches for stored data in various applications in the following locations as referenced in the table below;
@@ -848,6 +856,7 @@ WMI   10.10.10.111    DC02.security.local           Windows Server 2019 Standard
 
 &nbsp;
 
+<a name="ntds"></a>
 ## > NTDS
 
 Executes Mimikatz's `lsadump::dcsync` on the target system. Parses the NTDS file to replicate Secretsdump output. No files are created on disk on the target system.
@@ -935,8 +944,8 @@ The goal of parsing is twofold:
    - Users where the **password matches the `sAMAccountName`** (enabled only).
    - Enabled users **sharing identical passwords** (password reuse across accounts).
 
+<a name="ntlm"></a>
 ## > NTLM
-
 
 **Note:** Does not currently working against Windows Server 2008 / Windows 7 / Windows Server 2012&#x20;
 
@@ -1046,6 +1055,7 @@ Obtained NTLMv1 hash for Administrator
 
 &nbsp;
 
+<a name="sam"></a>
 ## > SAM
 
 Dumps SAM credentials for each target system using a heavily modified version of Invoke-[NTLMExtract.ps1](https://raw.githubusercontent.com/BC-SECURITY/Empire/main/empire/server/data/module_source/credentials/Invoke-NTLMExtract.ps1).
@@ -1131,6 +1141,7 @@ Administrator:aad3b435b51404eeaad3b435b51404ee:2b576acbe6bcfda7294d6bd18041b8fe:
 
 &nbsp;
 
+<a name="sccm"></a>
 ## > SCCM
 
 Dumps local SCCM secrets for Network Access Account credentials and Task sequence data. Collected information is automatically parsed and organized where it will be stored in `$PWD\PME\SCCM\`.
@@ -1169,6 +1180,7 @@ PsMapExec WMI -Targets "All" -Ticket [doI..] -Module SCCM
 
 &nbsp;
 
+<a name="sessionexec"></a>
 ## > SessionExec
 
 The SessionExec module is based on [Leo4j's SessionExec](https://github.com/Leo4j/SessionExec), it uses a PowerShell port of the code  [Invoke-SessionExec](https://github.com/The-Viper-One/Invoke-SessionExec).
@@ -1242,6 +1254,7 @@ security\moe
 
 &nbsp;
 
+<a name="sessionrelay"></a>
 ## > SessionRelay
 
 Creates a cmd.exe process as each user logon session on the remote system and connects back to a non-existent share to the host specified by `-ListenerIP`. This can then be used with tools such as Inveigh or Responder to capture NTLMv2 hashes, or with ntlmrelayx to relay captured hashes.
@@ -1318,6 +1331,7 @@ Administrator::SECURITY:089FF062A0ED001D:B6CEC6BD38A070CC23C2B3027F6A197A:010100
 
 &nbsp;
 
+<a name="ssh"></a>
 ## > SSH
 
 Connects to the remote system and looks for SSH keys and known hosts within each user folder within `.ssh` Collected information is automatically parsed and organized where it will be stored in `$PWD\PME\SSH\`
@@ -1385,6 +1399,7 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFqduZMpGAsxlIgwN47k9l1D6HsB9ovDRZFgFjLfL613
 
 &nbsp;
 
+<a name="tgtdeleg"></a>
 ## > TGTDeleg
 
 This module builds upon the SessionExec module. Whereby, execution on a remote host will perform a TGTDeleg operation from Rubeus under each user logon on the remote system.
@@ -1464,6 +1479,7 @@ The table below shows the possible values for the notes field.
 
 &nbsp;
 
+<a name="vnc"></a>
 ## > VNC
 
 ### Description
@@ -1531,6 +1547,7 @@ Decrypted Password : ViewPass
 
 &nbsp;
 
+<a name="wi--fi"></a>
 ## > Wi-Fi
 
 Identifies Wi-Fi connection credentials on the target
@@ -1578,6 +1595,7 @@ CafeFreeWiFi       password123
 
 &nbsp;
 
+<a name="winscp"></a>
 ## > WinSCP
 
 This module iterates through  the registry and identifies WinSCP session information, attempts to decrypt it and shows the plaintext session information.
@@ -1630,7 +1648,7 @@ MSSQL02\protected scp_user@secure.local secure.local scp_user Passw0rd111
 
 &nbsp;
 
-
+<a name="ldap--ldaps"></a>
 ## > LDAP / LDAPS
 
 The following modules below are all exclusive to the LDAP or LDAPS method within PsMapExec.
