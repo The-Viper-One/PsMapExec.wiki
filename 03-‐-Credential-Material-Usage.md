@@ -1,8 +1,6 @@
-## Overview
+# Overview
 
 PsMapExec supports impersonation through a variety of credential types, enabling flexible and targeted operations. When executing a command, PsMapExec first checks for supplied credentials. If credentials are present, it attempts to obtain a Kerberos Ticket Granting Ticket (TGT), typically using **Rubeus** and executes actions against the specified targets under that user's context. If no credentials are provided, it defaults to using the current user session.
-
----
 
 ## Current User Context
 
@@ -12,8 +10,6 @@ If no credential material is provided, PsMapExec will execute commands using the
 # Executes 'whoami' on all targets using the current user's session
 PsMapExec WMI -Targets All -Command 'whoami'
 ```
-
----
 
 ## Kerberos Ticket
 
@@ -25,8 +21,6 @@ A base64-encoded Kerberos ticket can be passed using the `-Ticket` parameter, ei
 PsMapExec WMI -Targets All -Ticket "doIhsj..."
 PsMapExec WinRM -Targets All -Ticket "C:\ticket.txt"
 ```
-
----
 
 ## Username and Hash Authentication
 
@@ -40,8 +34,6 @@ You can authenticate using a username and supported hash format. PsMapExec curre
 PsMapExec WMI -Targets All -Command "net user" -Username [User] -Hash [Hash]
 ```
 
----
-
 ## Username and Password
 
 Traditional username and password combinations are also supported.
@@ -52,7 +44,6 @@ Traditional username and password combinations are also supported.
 PsMapExec WinRM -Targets All -Username [User] -Password '[Password]'
 ```
 
----
 
 ## Local Authentication
 
