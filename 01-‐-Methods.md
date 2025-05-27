@@ -163,7 +163,7 @@ Credentials:
 
 &nbsp;
 
-##  GenRelayList / SMB Signing
+## > GenRelayList / SMB Signing
 
 PsMapExec supports SMB signing checks to determine which specified targets have signing enabled.
 
@@ -200,7 +200,7 @@ Elapsed Time     : 00:00:01.2651776
 
 &nbsp;
 
-## Inject
+## > Inject
 
 A simple method, Inject is used to inject a kerberos ticket in memory. There are two primary reasons for performing this method:
 
@@ -289,7 +289,7 @@ Current LogonId is 0:0xb7ed6
 
 &nbsp;
 
-## IPMI
+## > IPMI
 
 This method will attempt to dump hashes for vulnerable IPMI servers. By default, a built in user list is used unless otherwise specified in which case a user list can be queried from the domain or a single username can be tried against the IPMI server.
 
@@ -321,7 +321,7 @@ PsMapExec IPMI -Targets All -Option IPMI:admin
 
 &nbsp;
 
-## Kerberoast
+## > Kerberoast
 
 This method will connect targeted domain and perform kerberoasting on eligible accounts. This method also supprots targeted, single user roasting where required. Depending on the encryption type retrieved, PsMapExec will store collected hashes in two seperate files in a hashcat format ready for password cracking.
 
@@ -394,7 +394,7 @@ DFE935E11F3A26D5C8A49766D135965B40DEE6525D8E6186058B70505096A94C05581218B739ACF0
 
 &nbsp;
 
-## LDAP / LDAPS
+## > LDAP / LDAPS
 
 This method is used for performing authentication to LDAP servers. Refer to the Modules page for in depth usage on what can be executed on LDAP servers.
 
@@ -428,7 +428,7 @@ PsMapExec LDAPS -Targets DCs -Ticket doIF+DCCBfSgAwIBBaEDA...
 
 &nbsp;
 
-## MSSQL
+## > MSSQL
 
 The MSSQL method will identify MSSQL servers within the targeted domain and attempt to authenticate to each instance, either as the current user context or with provided local authentication credentials. Command execution is supported.
 
@@ -471,7 +471,7 @@ PsMapExec MSSQL -Targets All -Command "whoami"
 
 &nbsp;
 
-## Session Hunter
+## > Session Hunter
 
 PsMapExec supports Leo4j's [Invoke-SessionHunter](https://github.com/Leo4j/Invoke-SessionHunter). The SessionHunter method identifies systems with privileged or administrative user sessions, checks whether the current or provided user credentials have administrative access, and, if so, continues with command execution.
 
@@ -497,7 +497,7 @@ PsMapExec SessionHunter -Targets [Targets] -Module [Module]
 
 &nbsp;
 
-## Spray
+## > Spray
 
 The spray method offers various credential spraying techniques. PsMapExec is designed to respect the domain's default account lockout threshold, helping to prevent user lockouts. However, it does **not** account for fine-grained password policies (FGPPs). It’s recommended to verify whether FGPPs are in use within the environment, as they could lead to unintended account lockouts during spraying.
 
@@ -598,7 +598,7 @@ PS > PsMapExec spray -domain security.local -SprayPassword Password123
 [*] Output written to C:\Users\moe\PME\Spraying
 ```
 
-## VNC
+## > VNC
 
 This method simply performs a "no auth" check on any identified VNC servers.
 
