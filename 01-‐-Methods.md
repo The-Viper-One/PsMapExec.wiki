@@ -506,7 +506,7 @@ The spray method offers various credential spraying techniques. PsMapExec is des
 
 ### Usage
 
-### Targets
+#### Targets
 When using the Spray method, the `-Targets` parameter is used to specify which accounts to perform password spraying on. if `-Targets` is not specified all enabled user accounts for the targeted or current domain will be sprayed against. 
 
 Other values for `-Targets` are supported; as shown below:
