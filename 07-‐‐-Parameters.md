@@ -62,28 +62,6 @@
  +---------------------+--------------+-----------------------------------------------------------------+
 ```
  
-#### Modules 
-```
- +---------------------+--------------------------------------------------------------------------------+
- | Module              | Description                                                                    |
- +---------------------+--------------------------------------------------------------------------------+
- | Amnesiac            | Executes Amnesiac C2 payloads                                                  |
- | ConsoleHistory      | Dumps PowerShell console history                                               |
- | eKeys               | Dumps encryption keys from memory (Mimikatz)                                   |
- | FileZilla           | Extracts and decodes FileZilla passwords from common locations                 |
- | Files               | Lists files in common directories for each user                                |
- | KerbDump            | Dumps Kerberos tickets                                                         |
- | LogonPasswords      | Dumps logon passwords from memory (Mimikatz)                                   | 
- | LSA                 | Dumps LSA (Mimikatz)                                                           |
- | NTDS                | Executes DCsync on the remote system                                           |
- | MDF                 | Extracts account hashes from remote system MSSQL MDF files                     |
- | SAM                 | Dumps SAM hashes                                                               |
- | SCCM                | Dumps NAA credentials and task sequences                                       |
- | VNC                 | Extracts and decrypts VNC passwords from common locations                      |
- | WinSCP              | Extracts and decrypts WinSCP passwords from common locations                   |
- +---------------------+--------------------------------------------------------------------------------+
-```
-
 #### Spraying
 
 ```
