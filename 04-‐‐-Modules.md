@@ -1,6 +1,6 @@
 # Overview
 
-In PsMapExec Modules are used to exececute premade scripts and blocks of code on remote systems. Likely, you have used similar premade code before NetExec where you might issue the following command to dump SAM hashes on a remote system;
+In PsMapExec Modules are used to exececute premade scripts and blocks of code on remote systems. Likely, you have used similar premade code before with NetExec, where you might issue the following command to dump SAM hashes on a remote system;
 
 ```
 nxc smb 10.10.10.100 -u user -p pass -d security.local --sam
