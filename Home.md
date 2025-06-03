@@ -57,61 +57,61 @@ By default only enabled Active Directory computer accounts are populated into th
 IP address targeting is less preffered than using the built in ldap queries.
 ```bash
 # All workstations, servers and domain controllers within the domain
-PsMapExec -Targets All
+PsMapExec [Method] -Targets All
 
 # All workstations, servers and domain controllers on the specified domain
-PsMapExec -Targets All -Domain [Domain]
+PsMapExec [Method] -Targets All -Domain [Domain]
 
 # Only servers from the domain (exluding DCs)
-PsMapExec -Targets Servers
+PsMapExec [Method] -Targets Servers
 
 # Only Domain Controllers from the domain
-PsMapExec -Targets DCs
+PsMapExec [Method] -Targets DCs
 
 # Only workstations from the domain
-PsMapExec -Targets Workstations
+PsMapExec [Method] -Targets Workstations
 
 # Set the target values to a defined computer name
-PsMapExec -Targets DC01.Security.local
+PsMapExec [Method] -Targets DC01.Security.local
 
 # Read targets from file
-PsMapExec -Targets "C:\Targets.txt"
+PsMapExec [Method] -Targets "C:\Targets.txt"
 
 # Wildcard filtering
-PsMapExec -Targets SRV*
+PsMapExec [Method] -Targets SRV*
 
 # Single IP Address
-PsMapExec -Targets 192.168.56.11
+PsMapExec [Method] -Targets 192.168.56.11
 
 # CIDR Range
-PsMapExec -Targets 192.168.56.0/24
+PsMapExec [Method] -Targets 192.168.56.0/24
 ```
 ### Authentication Types
 When  -Command and -Module are omitted, PsMapExec will simply check the provided or current user credentials against the specified target systems for administrative access over the specified method.
 ```powershell
 # Current user
-PsMapExec -Targets All -Method [Method]
+PsMapExec [Method] -Targets All
 
 # With Password
-PsMapExec -Targets All -Method [Method] -Username [Username] -Password [Password]
+PsMapExec -Targets All -Username [Username] -Password [Password]
 
 # With Hash
-PsMapExec -Targets All -Method [Method] -Username [Username] -Hash [RC4/AES256/NTLM]
+PsMapExec [Method] -Targets All -Username [Username] -Hash [RC4/AES256/NTLM]
 
 # With Ticket
-PsMapExec -Targets All -Method [Method] -Ticket [doI.. OR Path to ticket file]
+PsMapExec [Method] -Targets All -Ticket [doI.. OR Path to ticket file]
 
 # Local Authentication (WMI only)
-PsMapExec -Targets All -Method WMI -LocalAuth
+PsMapExec WMI -Targets All -LocalAuth -Username [Username] -Password [Password]
 ```
 ### Command Execution
 All currently supported command execution methods support the -Command  parameter. The command parameter can be appended to the above Authentication Types to execute given commands as a specified or  the current user.
 ```powershell
-PsMapExec -Targets All -Method [Method] -Command [Command]
+PsMapExec [Method] -Targets All -Command [Command]
 ```
 
 ### Module Execution
 All currently supported command execution methods support the -Module  parameter. The module parameter can be appended to the Authentication Types to execute given modules as a specified or the current user. 
 ```powershell
-PsMapExec -Targets All -Method [Method] -Module [Module]
+PsMapExec [Method] -Targets All -Module [Module]
 ```
