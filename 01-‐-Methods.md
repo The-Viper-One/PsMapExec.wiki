@@ -4,7 +4,7 @@ In the context of PsMapExec, methods refer to the various built-in functions tha
 
 ## 🔗 Table of Contents
 
-- [Command Execution](#command-execution)  
+- [Command Execution](#>-command-execution)  
 - [DCSync](#dcsync)  
 - [GenRelayList / SMB Signing](#genrelaylist--smb-signing)  
 - [Inject](#inject)  
