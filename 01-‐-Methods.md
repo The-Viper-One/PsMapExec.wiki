@@ -4,7 +4,7 @@ In the context of PsMapExec, methods refer to the various built-in functions tha
 
 ## 🔗 Table of Contents
 
-- [Command Execution](#>-command-execution)  
+- [Command Execution](#command-execution-methods)  
 - [DCSync](#dcsync)  
 - [GenRelayList / SMB Signing](#genrelaylist--smb-signing)  
 - [Inject](#inject)  
@@ -19,7 +19,8 @@ In the context of PsMapExec, methods refer to the various built-in functions tha
 
 &nbsp;
 
-## > Command Execution Methods
+
+<h2 id="command-execution-methods">> Command Execution Methods</h2>
 
 The following methods support command execution and running modules on target systems:
 
@@ -90,9 +91,7 @@ Administrator:500:aad3b435b51404eeaad3b435b51404ee:58a478135a93ac3bf058a5ea0e8fd
 
 &nbsp;
 
-<a name="dcsync"></a>
-
-## > DCSync
+<h2 id="dcsync">> DCSync</h2>
 
 Performs DCSync against specified Domain Controller(s). Output is stored in `$pwd\PME\DCSync\DCSync_Full_Dump` unless a specific user is targeted in which case data is stored in `$pwd\PME\DCSync\DCSync_User_Dump`
 
@@ -165,7 +164,7 @@ Credentials:
 
 &nbsp;
 
-## > GenRelayList / SMB Signing
+<h2 id="genrelaylist--smb-signing">> GenRelayList / SMB Signing</h2>
 
 PsMapExec supports SMB signing checks to determine which specified targets have signing enabled.
 
@@ -202,7 +201,7 @@ Elapsed Time     : 00:00:01.2651776
 
 &nbsp;
 
-## > Inject
+<h2 id="inject">> Inject</h2>
 
 A simple method, Inject is used to inject a kerberos ticket in memory. There are two primary reasons for performing this method:
 
@@ -291,7 +290,7 @@ Current LogonId is 0:0xb7ed6
 
 &nbsp;
 
-## > IPMI
+<h2 id="ipmi">> IPMI</h2>
 
 This method will attempt to dump hashes for vulnerable IPMI servers. By default, a built in user list is used unless otherwise specified in which case a user list can be queried from the domain or a single username can be tried against the IPMI server.
 
@@ -323,7 +322,7 @@ PsMapExec IPMI -Targets All -Option IPMI:admin
 
 &nbsp;
 
-## > Kerberoast
+<h2 id="kerberoast">> Kerberoast</h2>
 
 This method will connect targeted domain and perform kerberoasting on eligible accounts. This method also supprots targeted, single user roasting where required. Depending on the encryption type retrieved, PsMapExec will store collected hashes in two seperate files in a hashcat format ready for password cracking.
 
@@ -396,7 +395,7 @@ DFE935E11F3A26D5C8A49766D135965B40DEE6525D8E6186058B70505096A94C05581218B739ACF0
 
 &nbsp;
 
-## > LDAP / LDAPS
+<h2 id="ldap--ldaps">> LDAP / LDAPS</h2>
 
 This method is used for performing authentication to LDAP servers. Refer to the Modules page for in depth usage on what can be executed on LDAP servers.
 
@@ -430,7 +429,7 @@ PsMapExec LDAPS -Targets DCs -Ticket doIF+DCCBfSgAwIBBaEDA...
 
 &nbsp;
 
-## > MSSQL
+<h2 id="mssql">> MSSQL</h2>
 
 The MSSQL method will identify MSSQL servers within the targeted domain and attempt to authenticate to each instance, either as the current user context or with provided local authentication credentials. Command execution is supported.
 
@@ -473,7 +472,7 @@ PsMapExec MSSQL -Targets All -Command "whoami"
 
 &nbsp;
 
-## > Session Hunter
+<h2 id="session-hunter">> Session Hunter</h2>
 
 PsMapExec supports Leo4j's [Invoke-SessionHunter](https://github.com/Leo4j/Invoke-SessionHunter). The SessionHunter method identifies systems with privileged or administrative user sessions, checks whether the current or provided user credentials have administrative access, and, if so, continues with command execution.
 
@@ -499,7 +498,7 @@ PsMapExec SessionHunter -Targets [Targets] -Module [Module]
 
 &nbsp;
 
-## > Spray
+<h2 id="spray">> Spray</h2>
 
 The spray method offers various credential spraying techniques. PsMapExec is designed to respect the domain's default account lockout threshold, helping to prevent user lockouts. However, it does **not** account for fine-grained password policies (FGPPs). It’s recommended to verify whether FGPPs are in use within the environment, as they could lead to unintended account lockouts during spraying.
 
@@ -600,7 +599,7 @@ PS > PsMapExec spray -domain security.local -SprayPassword Password123
 [*] Output written to C:\Users\moe\PME\Spraying
 ```
 
-## > VNC
+<h2 id="vnc">> VNC</h2>
 
 This method simply performs a "no auth" check on any identified VNC servers.
 
