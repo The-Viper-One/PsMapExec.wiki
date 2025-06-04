@@ -12,7 +12,7 @@ Welcome to the PsMapExec Wiki. The purpose of the Wiki is to give insturction on
 ```powershell
 IEX(New-Object System.Net.WebClient).DownloadString("https://raw.githubusercontent.com/The-Viper-One/PsMapExec/main/PsMapExec.ps1")
 ```
-### Example
+### Example Commands
 
 Below are some command examples which can be used. Generally, most methods can be mixed with different targets and credential material to do various things.
 ```powershell
