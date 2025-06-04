@@ -5,7 +5,7 @@ In the context of PsMapExec, methods refer to the various built-in functions tha
 ## 🔗 Table of Contents
 
 - [Command Execution](#>-command-execution)  
-- [DCSync](#>-dcsync)  
+- [DCSync](#dcsync)  
 - [GenRelayList / SMB Signing](#genrelaylist--smb-signing)  
 - [Inject](#inject)  
 - [IPMI](#ipmi)  
@@ -89,6 +89,8 @@ Administrator:500:aad3b435b51404eeaad3b435b51404ee:58a478135a93ac3bf058a5ea0e8fd
 &nbsp;
 
 &nbsp;
+
+<a name="dcsync"></a>
 
 ## > DCSync
 
