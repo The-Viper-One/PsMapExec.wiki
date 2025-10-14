@@ -1,6 +1,6 @@
 # Working over Proxifier
 
-> This  document is for working from non-domain joined systems which do not havea direct line of sight to the target network (Proxifier / SSH Tunnel etc..). For working from non-domain joined systems that **DO** have a direct line of sight to the target network, please see Document [REF]
+> This  document is for working from non-domain joined systems which do not havea direct line of sight to the target network (Proxifier / SSH Tunnel etc..). For working from non-domain joined systems that **DO** have a direct line of sight to the target network, please see the Wiki page [Link](https://github.com/The-Viper-One/PsMapExec/wiki/09-%E2%80%90-Working-from-Non%E2%80%90Domain-Joined-Machines)
 
 PsMapExec supports working from a non-domain joined machine. Setup is required to ensure the system can communicate correctly over the domain and through Kerberos. PsMapExec will detect when operating from a non-domain joined machine and will prompt you through a wizard to configure the system for domain communication.
 
