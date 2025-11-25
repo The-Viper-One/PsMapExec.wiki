@@ -137,6 +137,7 @@ Many of the modules in PsMapExec will produce a fair bit of output. By default m
 
 <h2>👥 Logon Session Abuse</h2>
 <ul>
+  <li><a href="#chromium">Chromium</a></li>
   <li><a href="#ntlm">NTLM</a></li>
   <li><a href="#sessionexec">SessionExec</a></li>
   <li><a href="#sessionrelay">SessionRelay</a></li>
