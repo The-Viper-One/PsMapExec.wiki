@@ -45,5 +45,6 @@ Remove-ItemProperty -Path "." -Name "Domains" -ErrorAction SilentlyContinue
 Remove-ItemProperty -Path "." -Name "Realms" -ErrorAction SilentlyContinue
 Set-Location "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa"
 Remove-ItemProperty -Path "." -Name "DefaultDomainName" -ErrorAction SilentlyContinue
+ksetup /setrealm
 Write-Host "[!] Reboot required for changes to take effect" -ForegroundColor Yellow
 ```
